@@ -1,0 +1,22 @@
+# Python Virtual Environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Flask/Backend Files to Ignore
+# (Your app.py uses a temp folder for segmentations)
+# You must NOT commit temporary data from your segmentation process.
+# Since your raw_temp_folder is inside the request_dir, and request_dir
+# is inside a system temp folder (which is not committed), 
+# we mainly focus on generic Python and OS ignores.
+*.nii.gz
+*.nii
+
+
+/frontend/node_modules
+/frontend/build
+.env
+.DS_Store

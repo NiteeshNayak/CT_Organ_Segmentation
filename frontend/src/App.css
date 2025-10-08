@@ -1,0 +1,89 @@
+/*
+ * 1. Global Reset and Box-Sizing Fix (Prevents Horizontal Scroll)
+ * Setting box-sizing: border-box is crucial to ensure padding and borders 
+ * are included *inside* an element's defined width (like 100%), preventing overflow.
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+/*
+ * 2. Main Application Container
+ * Sets the background color and explicitly hides horizontal overflow 
+ * to remove the unwanted bottom scroll bar.
+ */
+.App {
+    width: 100%;
+    min-height: 100vh; /* Ensures the background covers the whole page vertically */
+    overflow-x: hidden; /* THE FIX: Prevents horizontal scrolling */
+    background-color: #f0f2f5; /* Light grey background for the entire page */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * 3. Header Styles (Based on Reference Image)
+ */
+.app-header {
+    width: 100%;
+    background-color: #ffffff; /* White background for the header bar */
+    border-bottom: 1px solid #e0e0e0; /* Subtle separator line */
+    padding: 15px 50px; /* Padding on the sides (managed by box-sizing: border-box) */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Pushes logo to left and platform name to right */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Light shadow for depth */
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 24px;
+    margin-right: 10px;
+    color: #007bff; /* Pink color from the reference image for the icon */
+}
+
+.app-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333333; /* Dark text for the main name */
+}
+
+.platform-name {
+    font-size: 14px;
+    color: #6c757d; /* Lighter text for the description */
+}
+
+
+/* * 4. Override SegmentationUploader styles for main content positioning
+ * We move the main segmentation card down from the header.
+ */
+.segmentation-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    max-width: 600px;
+    
+    /* Center and position below the header */
+    margin: 50px auto; 
+    
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff; /* White card background */
+    text-align: center;
+}
+
+/* You can keep other styles like .select-file-button, .upload-button etc.
+   in src/SegmentationUploader.css as planned.
+*/
